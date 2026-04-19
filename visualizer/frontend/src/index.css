@@ -1,0 +1,352 @@
+:root {
+  --bg-color: #0d0f14;
+  --panel-bg: rgba(23, 27, 34, 0.7);
+  --primary-color: #6366f1;
+  --secondary-color: #06b6d4;
+  --text-color: #e2e8f0;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --accent-color: #f43f5e;
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --node-bg: rgba(13, 15, 20, 0.85);
+}
+
+body.light-mode {
+  --bg-color: #f8fafc;
+  --panel-bg: rgba(255, 255, 255, 0.85);
+  --primary-color: #4f46e5;
+  --secondary-color: #0891b2;
+  --text-color: #1e293b;
+  --border-color: rgba(0, 0, 0, 0.1);
+  --accent-color: #e11d48;
+  --glass-bg: rgba(0, 0, 0, 0.04);
+  --node-bg: rgba(255, 255, 255, 0.9);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Inter', 'Outfit', system-ui, sans-serif;
+  overflow: hidden;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+.visualizer-container {
+  display: grid;
+  grid-template-columns: minmax(300px, 25%) minmax(0, 1fr) minmax(300px, 22%);
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Glassmorphism Panels */
+.panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  max-height: 100vh;
+  box-sizing: border-box;
+}
+
+.left-panel { border-right: 1px solid var(--border-color); }
+.right-panel { border-left: 1px solid var(--border-color); }
+
+.main-view {
+  position: relative;
+  background: radial-gradient(circle at 50% 50%, #1e293b 0%, #0d0f14 100%);
+  transition: background 0.3s ease;
+}
+
+body.light-mode .main-view {
+  background: radial-gradient(circle at 50% 50%, #f1f5f9 0%, #cbd5e1 100%);
+}
+
+.premium-title {
+  font-size: 1.1rem;
+  letter-spacing: 0.05rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+}
+
+/* Editor Sections */
+.editor-container {
+  overflow-y: auto;
+  flex-shrink: 0;
+  max-height: 40%; /* 온톨로지 에디터가 너무 커지지 않게 제한 */
+  margin-bottom: 20px;
+  padding-right: 10px;
+}
+
+.editor-section {
+  margin-bottom: 24px;
+  background: var(--glass-bg);
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.section-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 12px;
+}
+
+.token-editor {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.token-editor input {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-color);
+  border-radius: 8px;
+  margin-top: 0;
+}
+
+.token-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.token {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  border: 1px solid var(--border-color);
+  transition: all 0.2s;
+}
+
+.token .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.delete-icon {
+  margin-left: 4px;
+  opacity: 0.4;
+  cursor: pointer;
+  transition: opacity 0.2s, color 0.2s;
+}
+
+.delete-icon:hover {
+  opacity: 1;
+  color: var(--accent-color);
+}
+
+/* Input Section */
+.input-document-section {
+  margin-top: auto;
+  border-top: 1px solid var(--border-color);
+  padding-top: 24px;
+}
+
+.input-document-section {
+  margin-top: 24px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0; /* flex container 내부 스크롤 허용을 위해 필수 */
+}
+
+.input-document-section h2 {
+  margin-bottom: 12px;
+}
+
+textarea {
+  flex: 1;
+  min-height: 150px;
+  background: var(--glass-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: var(--primary-color);
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  height: 56px;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+  flex-shrink: 0;
+}
+
+/* Chat Styling */
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 8px;
+  min-height: 0; /* 부모 flex 내에서 정상 스크롤을 위해 필수 */
+  margin-bottom: 12px;
+}
+
+.empty-chat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #475569;
+  text-align: center;
+}
+
+.empty-chat p { font-size: 0.9rem; line-height: 1.6; }
+
+.floating-icon {
+  margin-bottom: 20px;
+  opacity: 0.2;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.message {
+  margin-bottom: 16px;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.message.user {
+  background: var(--primary-color);
+  color: white;
+  margin-left: 20%;
+  border-bottom-right-radius: 4px;
+}
+
+.message.ai {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  margin-right: 10%;
+  border-bottom-left-radius: 4px;
+}
+
+.chat-input-area input {
+  flex: 1;
+  padding: 12px;
+  background: var(--glass-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-color);
+}
+
+.search-btn { flex-shrink: 0; width: 48px; height: 48px; }
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 100;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-toggle-btn:hover {
+  transform: rotate(15deg) scale(1.1);
+  background: var(--primary-color);
+  color: white;
+}
+
+/* Stats Box */
+.stats-box {
+  margin-top: 16px;
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  padding: 12px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.stats-header {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--secondary-color);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stats-content { font-size: 0.85rem; color: #94a3b8; }
+.stats-content strong { color: #fff; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+
+.graph-overlay .badge {
+  font-size: 0.6rem;
+  padding: 2px 6px;
+  background: var(--secondary-color);
+  vertical-align: middle;
+}

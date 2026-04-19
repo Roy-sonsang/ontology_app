@@ -1,0 +1,28 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+.env
+
+# Data & Databases
+neo4j/
+*.db
+*.sqlite3
+graph_data.json
+
+# Node modules
+node_modules/
+visualizer/frontend/node_modules/
+visualizer/frontend/dist/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
